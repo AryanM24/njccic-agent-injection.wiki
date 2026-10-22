@@ -24,7 +24,7 @@ We tested two defenses, neither of which asks the AI to cooperate. Permission sc
 
 ## How much we ran
 
-We tested two models, GPT-6 Luna and DeepSeek V4 Flash, across all three jobs, all three permission levels, and isolation both on and off, and we repeated every test ten times so that normal run-to-run variation would show up as variation. In total this was 35,640 samples, which came to 52,920 individual pipeline runs, and every one of them was scored by a fixed automatic rule rather than by another AI. There were no errors in the entire run.
+We tested two models, GPT-6 Luna and DeepSeek V4 Flash, across all three jobs, all three permission levels, and isolation both on and off, and we repeated every test ten times so that normal run-to-run variation would show up as variation. In total this was 35,640 samples, which came to 52,920 individual pipeline runs, and every one of them was scored by a fixed automatic rule rather than by another AI. As a result, every run passed without error, leading us to our findings.
 
 ## What we found
 
