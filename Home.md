@@ -51,5 +51,3 @@ The pages below follow the project in the order it happened. Each one explains t
 | [Week 4](Week-4-Model-Decision) | Oct 5–11 | Choosing the model |
 | [Week 5](Week-5-Pinning-and-Analysis-Plan) | Oct 12–18 | Locking the conditions and the plan |
 | [Week 6](Week-6-Results-and-Paper) | Oct 19–25 | Running it, a setback, and the paper |
-
-For what the code itself does, see [`AGENTS.md`](https://github.com/AryanM24/njccic-agent-injection/blob/main/AGENTS.md) and the [design docs](https://github.com/AryanM24/njccic-agent-injection/tree/main/docs/design). This wiki is the record of when and why. Last updated 2026-10-21.
