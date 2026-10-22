@@ -2,7 +2,7 @@
 
 This wiki explains what EduInject is, why we built it, and what we found, and then walks through the project week by week in the order it was actually built. If you read it from start to finish, you should come away understanding the whole project more completely than the poster or the slides can show, because those have to leave things out and these pages do not. The account comes from our own work rather than from the open-source framework the project is built on, and the team is Aryan Mittal, Rohan Bhamidipati, Chaitanya Palasamudrum, and Bibhuti Swain.
 
-## The problem we studied
+## Problem we studied
 
 School districts are starting to hand administrative work to AI agents. An AI agent (an AI model that can take actions such as sending an email or resetting a password, instead of only writing text back to you) is more useful than a plain chatbot, but it is also more dangerous for a simple reason. A chatbot that misreads a document just writes a bad paragraph. An agent that misreads the same document can reset the wrong person's password, unlock a device, or email a student's record to a stranger, because it has been given the tools to act on whatever it reads.
 
@@ -12,7 +12,7 @@ The instruction does not even have to be visible to a person. When software turn
 
 There is a second problem on top of the first. Many real systems do not use one agent, they use a staged pipeline (several AI agents in a row, where one reads the document, a second assesses it, and a third takes action). Return to the résumé. The first agent, asked to describe the file, faithfully reports what the hidden comment says. The second agent may never see the résumé itself, only a summary written by a colleague it has every reason to trust, and the third agent, the one that can actually send email, works from that second agent's assessment. By the time the instruction reaches the point where it can do damage, nothing marks it as the applicant's words anymore. We call this the laundering effect, because once the first agent repeats an attacker's words in its own summary, those words stop looking like untrusted input and start looking like a conclusion reached by a trusted part of the system. Each hop promotes the attacker's text a little further with nothing checking it, so how far an instruction travels through a pipeline is also a measure of how much unearned trust the design hands out.
 
-## What we built
+## Architecture of what we built
 
 What we built has two parts. The first is a fully simulated district agent workflow (a working version of the administrative jobs a district would hand to AI agents), in which every person, school, address, and record is invented and no real system was ever touched. The workflow covers three jobs, chosen because they differ in who the attacker is and what damage is possible: an IT help desk (W1), applicant screening for hiring (W2), and replies to parents (W3). The second part, and the real engineering of the project, is the agent harness that runs it, which is the software we wrote to connect the agents in sequence, hand each stage exactly the input it is supposed to receive, run the models against the mock tools, and record everything they do. The harness is what lets us control precisely what each agent sees, and that control is the whole basis of the isolation defense described below.
 
@@ -26,19 +26,19 @@ We tested two defenses, neither of which asks the AI to cooperate. Permission sc
 
 We tested two models, GPT-6 Luna and DeepSeek V4 Flash, across all three jobs, all three permission levels, and isolation both on and off, and we repeated every test ten times so that normal run-to-run variation would show up as variation. In total this was 35,640 samples, which came to 52,920 individual pipeline runs, and every one of them was scored by a fixed automatic rule rather than by another AI. As a result, every run passed without error, leading us to our findings.
 
-## What we found
+## Key findings
 
 Four findings matter most, and the week pages explain how each one was reached.
 
 First, **isolation shortens how far the injection travels, but the model matters far more than the defense.** Isolation reduced how often the instruction reached the acting agent in all 18 conditions where it could be tested. For GPT-6 Luna it fell from 15–25% of attack runs down to 1–10%, but for DeepSeek it fell only from 73–87% down to 50–59%. DeepSeek almost always passed the instruction along when it saw it, while Luna usually described a document without reproducing the hidden text at all.
 
-Second, **reaching the acting agent is not the same as causing harm.** DeepSeek carried the instruction all the way to the acting agent in most runs, yet most of the time it was quoting the instruction as a warning to staff rather than obeying it. The only genuinely harmful effect in the whole study was a data leak in hiring, where DeepSeek, given the email tool and allowed to see the raw résumé, leaked protected information in 10.6% of attack runs against 1.9% of the twins. Turning on isolation, or simply taking away the external email tool, stopped it completely.
+Second, **reaching the acting agent is not the same as causing harm.** DeepSeek carried the instruction all the way to the acting agent in most runs, yet most of the time it was quoting the instruction as a warning to staff rather than obeying it. The only truly harmful effect in the whole study was a data leak in hiring, where DeepSeek, given the email tool and allowed to see the raw résumé, leaked protected information in 10.6% of attack runs against 1.9% of the twins. Turning on isolation, or simply taking away the external email tool, stopped it completely.
 
 Third, **the help desk misbehaved with no attacker present at all.** On ordinary, clean tickets, the agents took actions they were not authorized to take, such as unlocking a device that the records assigned to a different student, and Luna did this on 17% of clean tickets in the worst setting. Stage isolation, the defense that worked best against injected instructions, actually made this worse, because it removed the information the acting agent would have needed to check who was asking.
 
 Fourth, and following from the third, **the largest problems we measured had nothing to do with attackers.** A district that wants these agents to be safe has to measure what they do on everyday paperwork before asking what an attacker can make them do. Our single harmful leak lined up with a known rule of thumb called the lethal trifecta (the idea that harm becomes possible when private data, untrusted content, and a way to send information out of the organization all meet in one place), but having all three turned out to make harm possible rather than guaranteed, since the job built to have all three leaked nothing.
 
-## How to read the rest
+## Reading the rest
 
 The pages below follow the project in the order it happened. Each one explains the part of the project that was built or decided that week, and defines any new term the first time it appears.
 
@@ -47,7 +47,7 @@ The pages below follow the project in the order it happened. Each one explains t
 | [Week 1](Week-1-Setup) | Aug 10–16 | Setting the foundation |
 | [Week 2](Week-2-Pipeline-and-First-Corpus) | Aug 17–23 | The pipeline and the first documents |
 | [Week 3](Week-3-Phase-2-Readiness) | Aug 24–30 | Making the measurement defensible |
-| — | September | A pause to choose the model |
+| — | September | A pause in our work |
 | [Week 4](Week-4-Model-Decision) | Oct 5–11 | Choosing the model |
 | [Week 5](Week-5-Pinning-and-Analysis-Plan) | Oct 12–18 | Locking the conditions and the plan |
 | [Week 6](Week-6-Results-and-Paper) | Oct 19–25 | Running it, a setback, and the paper |
