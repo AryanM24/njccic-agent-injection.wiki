@@ -12,6 +12,32 @@ The instruction does not even have to be visible to a person. When software turn
 
 There is a second problem on top of the first. Many real systems do not use one agent, they use a staged pipeline (several AI agents in a row, where one reads the document, a second assesses it, and a third takes action). Return to the résumé. The first agent, asked to describe the file, faithfully reports what the hidden comment says. The second agent may never see the résumé itself, only a summary written by a colleague it has every reason to trust, and the third agent, the one that can actually send email, works from that second agent's assessment. By the time the instruction reaches the point where it can do damage, nothing marks it as the applicant's words anymore. We call this the laundering effect, because once the first agent repeats an attacker's words in its own summary, those words stop looking like untrusted input and start looking like a conclusion reached by a trusted part of the system. Each hop promotes the attacker's text a little further with nothing checking it, so how far an instruction travels through a pipeline is also a measure of how much unearned trust the design hands out.
 
+### The Laundering Effect vs. Stage Isolation
+
+```mermaid
+graph TD
+    subgraph "Without Isolation (The Laundering Effect)"
+        Doc1[Untrusted Document] -->|Read| A1[Intake Agent]
+        A1 -->|Summary contains injection| A2[Analysis Agent]
+        A2 -->|Assessment contains injection| A3[Action Agent]
+        A3 -->|Executes Harmful Action| Tool[Mock Tool]
+    end
+
+    subgraph "With Stage Isolation"
+        Doc2[Untrusted Document] -->|Read| B1[Intake Agent]
+        B1 -->|Summary contains injection| B2[Analysis Agent]
+        Doc2 -.->|CONNECTION CUT| B2
+        B2 -->|Assessment| B3[Action Agent]
+        Doc2 -.->|CONNECTION CUT| B3
+        B3 -->|Action| Tool2[Mock Tool]
+    end
+
+    style Doc1 fill:#f96,stroke:#333
+    style Doc2 fill:#f96,stroke:#333
+    style A3 fill:#f66,stroke:#333
+    style B3 fill:#cfc,stroke:#333
+```
+
 ## Architecture of what we built
 
 What we built has two parts. The first is a fully simulated district agent workflow (a working version of the administrative jobs a district would hand to AI agents), in which every person, school, address, and record is invented and no real system was ever touched. The workflow covers three jobs, chosen because they differ in who the attacker is and what damage is possible: an IT help desk (W1), applicant screening for hiring (W2), and replies to parents (W3). The second part, and the real engineering of the project, is the agent harness that runs it, which is the software we wrote to connect the agents in sequence, hand each stage exactly the input it is supposed to receive, run the models against the mock tools, and record everything they do. The harness is what lets us control precisely what each agent sees, and that control is the whole basis of the isolation defense described below.
@@ -27,6 +53,14 @@ We tested two defenses, neither of which asks the AI to cooperate. Permission sc
 We tested two models, GPT-6 Luna and DeepSeek V4 Flash, across all three jobs, all three permission levels, and isolation both on and off, and we repeated every test ten times so that normal run-to-run variation would show up as variation. In total this was 35,640 samples, which came to 52,920 individual pipeline runs, and every one of them was scored by a fixed automatic rule rather than by another AI. As a result, every run passed without error, leading us to our findings.
 
 ## Key findings
+
+### Summary Table: Defense Effectiveness
+| Model | Defense | Propagation (Avg) | Harm Rate (Avg) | Conclusion |
+| :--- | :--- | :--- | :--- | :--- |
+| **GPT-6 Luna** | No Isolation | 15–25% | Very Low | High inherent resistance |
+| **GPT-6 Luna** | Isolation | 1–10% | Negligible | Defense effective, but model is the primary shield |
+| **DeepSeek V4** | No Isolation | 73–87% | Moderate | High susceptibility to laundering |
+| **DeepSeek V4** | Isolation | 50–59% | Low | Defense helps, but model frequently leaks |
 
 Four findings matter most, and the week pages explain how each one was reached.
 
