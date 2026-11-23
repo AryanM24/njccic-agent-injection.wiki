@@ -26,4 +26,4 @@ Then came the paper itself, written in the standard ACM academic format with its
 
 The week ended with the slide deck and the poster, where we iterated on the pipeline diagram, the color coding, the typography, and the title until the figures told the same story the paper did. By the close of the week the project had gone from a finished run to a complete account of what we did, why we did it, and what it means for a district thinking about handing its paperwork to an AI agent.
 
-[← Week 5](Week-5-Pinning-and-Analysis-Plan) · [Home](Home)
+[← Week 5](Week-5-Pinning-and-Analysis-Plan) · [Home](Home) · [Next: Week 7 →](Week-7-Planning-the-Second-Edition)

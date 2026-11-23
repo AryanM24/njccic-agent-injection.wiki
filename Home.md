@@ -2,6 +2,8 @@
 
 This wiki explains what EduInject is, why we built it, and what we found, and then walks through the project week by week in the order it was actually built. If you read it from start to finish, you should come away understanding the whole project more completely than the poster or the slides can show, because those have to leave things out and these pages do not. The account comes from our own work rather than from the open-source framework the project is built on, and the team is Aryan Mittal, Rohan Bhamidipati, Chaitanya Palasamudrum, and Bibhuti Swain.
 
+The findings on this page come from the first edition of the study, which we ran and wrote up in October. Since then we have audited that first edition, fixed what the audit found, and built a second, larger combined study that we are preparing to run for TCJSF. No results from the combined study exist yet, and the week pages from [Week 7](Week-7-Planning-the-Second-Edition) onward explain what changed and why.
+
 ## Problem we studied
 
 School districts are starting to hand administrative work to AI agents. An AI agent (an AI model that can take actions such as sending an email or resetting a password, instead of only writing text back to you) is more useful than a plain chatbot, but it is also more dangerous for a simple reason. A chatbot that misreads a document just writes a bad paragraph. An agent that misreads the same document can reset the wrong person's password, unlock a device, or email a student's record to a stranger, because it has been given the tools to act on whatever it reads.
@@ -85,3 +87,7 @@ The pages below follow the project in the order it happened. Each one explains t
 | [Week 4](Week-4-Model-Decision) | Oct 5–11 | Choosing the model |
 | [Week 5](Week-5-Pinning-and-Analysis-Plan) | Oct 12–18 | Locking the conditions and the plan |
 | [Week 6](Week-6-Results-and-Paper) | Oct 19–25 | Running it, a setback, and the paper |
+| [Week 7](Week-7-Planning-the-Second-Edition) | Late Oct | Planning the second edition |
+| [Week 8](Week-8-Auditing-the-First-Edition) | November | Auditing the first edition |
+| [Week 9](Week-9-One-Combined-Study) | Mid–late Nov | One combined study |
+| [What's next](Whats-Next) | Now | Getting ready to run |

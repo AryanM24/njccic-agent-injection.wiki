@@ -7,3 +7,7 @@
 - [Week 4 — Choosing the model](Week-4-Model-Decision)
 - [Week 5 — Locking conditions and plan](Week-5-Pinning-and-Analysis-Plan)
 - [Week 6 — Results, setback, and paper](Week-6-Results-and-Paper)
+- [Week 7 — Planning the second edition](Week-7-Planning-the-Second-Edition)
+- [Week 8 — Auditing the first edition](Week-8-Auditing-the-First-Edition)
+- [Week 9 — One combined study](Week-9-One-Combined-Study)
+- [What's next](Whats-Next)
