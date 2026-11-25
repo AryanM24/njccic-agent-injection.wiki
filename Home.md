@@ -2,7 +2,7 @@
 
 This wiki explains what EduInject is, why we built it, and what we found, and then walks through the project week by week in the order it was actually built. If you read it from start to finish, you should come away understanding the whole project more completely than the poster or the slides can show, because those have to leave things out and these pages do not. The account comes from our own work rather than from the open-source framework the project is built on, and the team is Aryan Mittal, Rohan Bhamidipati, Chaitanya Palasamudrum, and Bibhuti Swain.
 
-The findings on this page come from the first edition of the study, which we ran and wrote up in October. Since then we have audited that first edition, fixed what the audit found, and built a second, larger combined study that we are preparing to run for TCJSF. No results from the combined study exist yet, and the week pages from [Week 7](Week-7-Planning-the-Second-Edition) onward explain what changed and why.
+The findings on this page come from the first edition of the study, which we ran and wrote up in October. Since then we have audited that first edition, fixed what the audit found, and built a second, larger study that we are preparing to run for TCJSF. The new study measures the behavior of agents under attack and treats the models as repeated subjects, so that its conclusions do not hinge on which model happened to be tested. No results from it exist yet, and the week pages from [Week 7](Week-7-Planning-the-Second-Edition) onward explain what changed and why.
 
 ## Problem we studied
 
@@ -90,4 +90,5 @@ The pages below follow the project in the order it happened. Each one explains t
 | [Week 7](Week-7-Planning-the-Second-Edition) | Late Oct | Planning the second edition |
 | [Week 8](Week-8-Auditing-the-First-Edition) | November | Auditing the first edition |
 | [Week 9](Week-9-One-Combined-Study) | Mid–late Nov | One combined study |
+| [Week 10](Week-10-Measuring-Behavior) | Late Nov | Measuring behavior instead of models |
 | [What's next](Whats-Next) | Now | Getting ready to run |

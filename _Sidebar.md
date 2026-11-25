@@ -10,4 +10,5 @@
 - [Week 7 — Planning the second edition](Week-7-Planning-the-Second-Edition)
 - [Week 8 — Auditing the first edition](Week-8-Auditing-the-First-Edition)
 - [Week 9 — One combined study](Week-9-One-Combined-Study)
+- [Week 10 — Measuring behavior](Week-10-Measuring-Behavior)
 - [What's next](Whats-Next)

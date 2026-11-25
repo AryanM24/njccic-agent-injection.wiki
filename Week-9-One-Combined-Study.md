@@ -28,4 +28,4 @@ The last two phases prepared the runs themselves. Models now live in a single re
 
 We also wrote down what this design still cannot measure. Our markers only catch an instruction that is repeated word for word, so a paraphrased instruction travels unseen. Harm that happens inside the body of a message rather than in who it was sent to is caught only by the measures we already had. And everything still runs against mock tools in a simulated district, so our results describe relative risk, not whether a real product can be exploited.
 
-[← Week 8](Week-8-Auditing-the-First-Edition) · [Home](Home) · [Next: What's next →](Whats-Next)
+[← Week 8](Week-8-Auditing-the-First-Edition) · [Home](Home) · [Next: Week 10 →](Week-10-Measuring-Behavior)
